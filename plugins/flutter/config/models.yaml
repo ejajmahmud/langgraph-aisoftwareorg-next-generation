@@ -1,0 +1,46 @@
+models:
+  ba:
+    provider: openrouter
+    model: openai/gpt-oss-120b:free
+    mode: optional
+
+  architect:
+    provider: openrouter
+    model: openai/gpt-oss-120b:free
+    mode: optional
+
+  uiux:
+    provider: openrouter
+    model: minimax/minimax-m2.5:free
+    mode: optional
+
+  dev:
+    provider: openrouter
+    model: openai/gpt-oss-120b:free
+    mode: optional
+
+  qa:
+    provider: openrouter
+    model: openai/gpt-oss-120b:free
+    mode: planned
+
+  refactor:
+    provider: openrouter
+    model: qwen/qwen3-next-80b-a3b-instruct:free
+    mode: planned
+  #swap qwen/qwen3-coder:free nếu limit
+
+  reviewer:
+    provider: openrouter
+    model: openai/gpt-oss-120b:free
+    mode: optional
+
+  orchestrator:
+    provider: local
+    model: rule-based
+    mode: implemented
+
+runtime:
+  current_agent_mode: rule-based
+  optional_agent_mode: openrouter
+  next_integration: clean-architecture-generation

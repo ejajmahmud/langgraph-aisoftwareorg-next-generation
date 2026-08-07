@@ -1,0 +1,130 @@
+pipeline:
+  max_repair_attempts: 2
+  order:
+    - ba
+    - backend
+    - architect
+    - uiux
+    - dev
+    - qa
+    - refactor
+    - runtime
+    - security
+    - reviewer
+    - export
+
+  required_create_outputs:
+    - docs/app_brief.md
+    - docs/plane.md
+    - docs/input.json
+    - source/
+    - backend/
+
+quality_gates:
+  qa:
+    required_commands:
+      - flutter analyze
+      - flutter test --coverage
+    pass_condition:
+      - no_missing_required_files
+      - all_required_commands_exit_zero
+
+  refactor:
+    required_commands:
+      - dart format lib
+      - flutter analyze
+    pass_condition:
+      - all_required_commands_exit_zero
+
+  runtime:
+    required_commands:
+      - flutter devices --machine
+      - flutter build web --debug
+    pass_condition:
+      - web_build_exit_zero
+
+  repair:
+    max_attempts: 2
+    rerun_after_refactor:
+      - qa
+      - production_qa
+      - runtime
+      - security
+    history_file: docs/repair_history.md
+
+export:
+  archive_name: "<slug>_source.zip"
+  include:
+    - source/
+    - docs/app_brief.md
+    - docs/requirements.md
+    - docs/product_spec.json
+    - docs/data_model.json
+    - docs/user_flows.md
+    - docs/acceptance_tests.md
+    - docs/non_functional_requirements.md
+    - docs/openapi.yaml
+    - docs/database_schema.sql
+    - docs/backend_report.md
+    - docs/architecture.md
+    - docs/design.md
+    - docs/test_report.md
+    - docs/production_qa_report.md
+    - docs/repair_history.md
+    - docs/runtime_report.md
+    - docs/security_report.md
+    - docs/deployment_plan.md
+    - docs/env_contract.md
+    - docs/production_release_checklist.md
+    - docs/final_review.md
+    - docs/release_checklist.md
+  exclude:
+    - source/.dart_tool/
+    - source/build/
+    - source/.git/
+    - source/.idea/
+    - source/.vscode/
+
+openrouter:
+  status: optional
+  env:
+    - OPENROUTER_API_KEY
+  supported_commands:
+    - openrouter-test
+    - run-ba --mode openrouter
+    - run-architect --mode openrouter
+    - run-uiux --mode openrouter
+    - run-dev --mode openrouter
+    - run-reviewer --mode openrouter
+  dev_guardrails:
+    - allowlisted_paths_only
+    - require_all_expected_files
+    - dart_format
+    - flutter_analyze
+    - one_repair_attempt
+  note: "QA/Refactor stay deterministic for safer verification."
+
+api:
+  status: implemented
+  command: serve-api
+  database: workspace/jobs.sqlite3
+  endpoints:
+    - GET /health
+    - GET /dashboard
+    - POST /jobs
+    - GET /jobs
+    - GET /jobs/{slug}
+    - GET /jobs/{slug}/phases
+    - GET /jobs/{slug}/download
+  worker:
+    default: background_thread
+    distributed: rq
+    env:
+      - JOB_QUEUE_BACKEND=rq
+      - REDIS_URL
+      - RQ_QUEUE_NAME
+  dashboard:
+    fallback: GET /dashboard
+    production_ui: GET /dashboard-app/
+    source: dashboard/
+    build_command: flutter build web --release

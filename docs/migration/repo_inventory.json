@@ -1,0 +1,102 @@
+[
+  {
+    "repository": "AISoftwareOrg",
+    "status": "KEEP",
+    "priority": "P0",
+    "business_value": "CRITICAL",
+    "purpose": "Flagship AI Software Factory Monorepo",
+    "tech_stack": "Python 3.10+, FastAPI, LangGraph, React/Vite",
+    "architecture_pattern": "StateGraph + Event Orchestration",
+    "maintenance_status": "Active (Mainline)"
+  },
+  {
+    "repository": "Ai-Agent-Chat",
+    "status": "MERGE",
+    "priority": "P0",
+    "business_value": "HIGH",
+    "purpose": "Multi-provider group chat UI & fallback router",
+    "tech_stack": "FastAPI, WebSocket, Vanilla JS SPA, Tailwind",
+    "architecture_pattern": "Router-based multi-provider, WS server",
+    "maintenance_status": "Stable (Stalled)"
+  },
+  {
+    "repository": "flutter_ai_factory",
+    "status": "MERGE",
+    "priority": "P0",
+    "business_value": "HIGH",
+    "purpose": "Flutter application MVP generator",
+    "tech_stack": "Python, CLI, FastAPI, HTML Dashboard",
+    "architecture_pattern": "Phase-based linear generation pipeline",
+    "maintenance_status": "Stalled"
+  },
+  {
+    "repository": "AI-Projects",
+    "status": "REWRITE",
+    "priority": "P1",
+    "business_value": "MEDIUM",
+    "purpose": "Multi-agent Flutter generator via Telegram",
+    "tech_stack": "Python, FastAPI, Telegram API",
+    "architecture_pattern": "Orchestrator + subagents (worker model)",
+    "maintenance_status": "Active"
+  },
+  {
+    "repository": "AIGameAssetTool",
+    "status": "KEEP",
+    "priority": "P2",
+    "business_value": "HIGH",
+    "purpose": "2D game asset creation pipeline tool",
+    "tech_stack": "FastAPI, Vite, Vanilla JS",
+    "architecture_pattern": "TDD pipeline API",
+    "maintenance_status": "Stable (Separate)"
+  },
+  {
+    "repository": "AISoftwareOrg_v0",
+    "status": "ARCHIVE",
+    "priority": "P1",
+    "business_value": "LOW",
+    "purpose": "Original multi-agent baseline (V0)",
+    "tech_stack": "Python, LangGraph, Click CLI, Jinja2",
+    "architecture_pattern": "CLI Orchestration",
+    "maintenance_status": "Deprecated"
+  },
+  {
+    "repository": "Superpower-AI-Dev-System",
+    "status": "ARCHIVE",
+    "priority": "P2",
+    "business_value": "LOW",
+    "purpose": "Event-sourcing implementation experiment",
+    "tech_stack": "Python, Clean Architecture",
+    "architecture_pattern": "Hexagonal + Event Sourcing",
+    "maintenance_status": "Incomplete (Abandoned)"
+  },
+  {
+    "repository": "unified-ai-software-org",
+    "status": "ARCHIVE",
+    "priority": "P0",
+    "business_value": "LOW",
+    "purpose": "Dual pipeline SaaS dashboard",
+    "tech_stack": "FastAPI, Vite, SQLite",
+    "architecture_pattern": "StateGraph",
+    "maintenance_status": "Stalled (Duplicate)"
+  },
+  {
+    "repository": "AI-Agent",
+    "status": "ARCHIVE",
+    "priority": "P2",
+    "business_value": "LOW",
+    "purpose": "Graveyard for older CLI prototypes (alita, astraflow, ai-dev-cli)",
+    "tech_stack": "Various",
+    "architecture_pattern": "Scripts",
+    "maintenance_status": "Dead"
+  },
+  {
+    "repository": "AI-Chat-Org",
+    "status": "ARCHIVE",
+    "priority": "P1",
+    "business_value": "LOW",
+    "purpose": "Legacy Frontend/Backend for agent chat",
+    "tech_stack": "React, FastAPI",
+    "architecture_pattern": "Client-Server API",
+    "maintenance_status": "Stalled"
+  }
+]

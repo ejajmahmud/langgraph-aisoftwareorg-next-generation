@@ -1,0 +1,165 @@
+agents:
+  ba:
+    module: agents.ba_agent
+    prompt: prompts/ba.md
+    command: run-ba
+    status: implemented
+    outputs:
+      - requirements.md
+      - user_stories.md
+      - feature_list.md
+      - acceptance_criteria.md
+      - product_spec.json
+      - data_model.json
+      - user_flows.md
+      - acceptance_tests.md
+      - non_functional_requirements.md
+
+  architect:
+    module: agents.architect_agent
+    prompt: prompts/architect.md
+    command: run-architect
+    status: implemented
+    depends_on:
+      - backend
+    outputs:
+      - architecture.md
+      - folder_structure.md
+      - state_management.md
+      - api_strategy.md
+      - database_strategy.md
+
+  backend:
+    module: agents.backend_agent
+    command: run-backend
+    status: implemented
+    depends_on:
+      - ba
+    outputs:
+      - backend/
+      - openapi.yaml
+      - database_schema.sql
+      - backend_report.md
+
+  uiux:
+    module: agents.uiux_agent
+    prompt: prompts/uiux.md
+    command: run-uiux
+    status: implemented
+    depends_on:
+      - architect
+    outputs:
+      - design.md
+      - screen_list.md
+      - theme_config.dart
+      - component_spec.md
+
+  dev:
+    module: agents.dev_agent
+    prompt: prompts/dev.md
+    command: run-dev
+    status: implemented
+    openrouter_mode: implemented
+    guardrails:
+      - allowlisted_paths_only
+      - dart_format
+      - flutter_analyze
+      - one_repair_attempt
+    depends_on:
+      - uiux
+    outputs:
+      - source/
+
+  qa:
+    module: agents.qa_agent
+    prompt: prompts/qa.md
+    command: run-qa
+    status: implemented
+    depends_on:
+      - dev
+    outputs:
+      - test_report.md
+      - bug_list.md
+
+  refactor:
+    module: agents.refactor_agent
+    prompt: prompts/refactor.md
+    command: run-refactor
+    status: implemented
+    depends_on:
+      - qa
+    outputs:
+      - refactor_report.md
+
+  runtime:
+    module: agents.runtime_agent
+    command: run-runtime
+    status: implemented
+    depends_on:
+      - refactor
+    outputs:
+      - runtime_report.md
+
+  security:
+    module: agents.security_agent
+    command: run-security
+    status: implemented
+    depends_on:
+      - runtime
+    outputs:
+      - security_report.md
+      - deployment_plan.md
+      - env_contract.md
+      - production_release_checklist.md
+
+  repair:
+    module: agents.orchestrator
+    command: run-all
+    status: implemented
+    depends_on:
+      - qa
+      - refactor
+    outputs:
+      - repair_history.md
+
+  reviewer:
+    module: agents.reviewer_agent
+    prompt: prompts/reviewer.md
+    command: run-reviewer
+    status: implemented
+    depends_on:
+      - security
+    outputs:
+      - final_review.md
+      - release_checklist.md
+
+  orchestrator:
+    module: agents.orchestrator
+    command: run-all
+    status: implemented
+    outputs:
+      - export_report.md
+      - exports/<slug>_source.zip
+
+  api:
+    module: api_server
+    command: serve-api
+    status: implemented
+    outputs:
+      - workspace/jobs.sqlite3
+      - dashboard
+
+  queue_worker:
+    module: api_server
+    command: work-queue
+    status: implemented
+    backend: rq
+    requires:
+      - redis
+
+  dashboard:
+    module: dashboard
+    command: flutter build web --release
+    status: implemented
+    outputs:
+      - dashboard/build/web
